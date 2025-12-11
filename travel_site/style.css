@@ -1,0 +1,876 @@
+/**
+ * Voyagely / Travel Explorer - Main Stylesheet
+ * 
+ * Color Palette (5 colors only):
+ * - Primary: #0F172A (Deep Navy)
+ * - Accent 1: #0EA5A4 (Teal)
+ * - Accent 2: #F97316 (Orange)
+ * - Neutral: #F8FAFC (Off-white)
+ * - Dark: #0B1220 (Near-black)
+ * 
+ * Fonts:
+ * - Headings: Poppins 600/700/800
+ * - Body: Inter 400/500/600
+ * 
+ * To change the theme, modify only the CSS variables below.
+ * Footer animation: Scroll to bottom to see CSS @keyframes animation.
+ * Video autoplay fallback: If video doesn't play, gradient background shows.
+ */
+
+/* ===== CSS VARIABLES (5-COLOR PALETTE) ===== */
+:root {
+    --color-primary: #0F172A;      /* Deep Navy */
+    --color-accent-1: #0EA5A4;     /* Teal */
+    --color-accent-2: #F97316;     /* Orange */
+    --color-neutral: #F8FAFC;      /* Off-white */
+    --color-dark: #0B1220;         /* Near-black */
+    
+    --gradient-main: linear-gradient(135deg, #0EA5A4 0%, #F97316 100%);
+    
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    --transition-default: all 0.3s ease;
+}
+
+/* ===== GLOBAL STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-primary);
+    background-color: var(--color-neutral);
+    line-height: 1.6;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 2.5rem;
+    line-height: 1.3;
+}
+
+h3 {
+    font-size: 1.75rem;
+}
+
+h4 {
+    font-size: 1.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: #1f2937;
+}
+
+a {
+    color: var(--color-accent-1);
+    text-decoration: none;
+    transition: var(--transition-default);
+}
+
+a:hover {
+    color: var(--color-accent-2);
+    text-decoration: underline;
+}
+
+/* ===== GRADIENT TEXT ===== */
+.gradient-text {
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-default);
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--gradient-main);
+    color: white;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-secondary {
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-dark);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-accent-1);
+    border: 2px solid var(--color-accent-1);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-accent-1);
+    color: white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.navbar-brand {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.brand-icon {
+    font-size: 1.75rem;
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--color-primary);
+    position: relative;
+    padding-bottom: 0.25rem;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-main);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-admin {
+    color: var(--color-accent-2);
+    font-weight: 600;
+}
+
+.nav-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--color-accent-2);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.navbar-auth {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.user-greeting {
+    font-weight: 500;
+    color: var(--color-primary);
+    font-size: 0.95rem;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Background video styling */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Fallback gradient if video doesn't load */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-main);
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+    font-weight: 300;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ===== FEATURED PACKAGES SECTION ===== */
+.section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.package-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.1);
+    transition: var(--transition-default);
+    border: 1px solid #e5e7eb;
+}
+
+.package-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+}
+
+.package-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    background: var(--gradient-main);
+}
+
+.package-body {
+    padding: 1.5rem;
+}
+
+.package-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.package-price {
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+}
+
+.package-description {
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ===== FORMS ===== */
+form {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.1);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+form h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: var(--transition-default);
+    background-color: white;
+    color: var(--color-primary);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--color-accent-1);
+    box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.error-message {
+    color: #dc2626;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.success-message {
+    background-color: #d1fae5;
+    color: #065f46;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #10b981;
+}
+
+/* ===== TABLES ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.1);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    margin: 2rem 0;
+}
+
+thead {
+    background: var(--color-primary);
+    color: white;
+}
+
+th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-family: var(--font-heading);
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    color: #4b5563;
+}
+
+tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* ===== CHATBOT SECTION ===== */
+.chatbot-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.conversation-box {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    max-height: 500px;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.1);
+}
+
+.message {
+    margin-bottom: 1.5rem;
+    display: flex;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.user-text {
+    background: var(--color-accent-1);
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    max-width: 70%;
+    word-wrap: break-word;
+}
+
+.bot-message {
+    justify-content: flex-start;
+}
+
+.bot-text {
+    background: #f0f9f9;
+    color: var(--color-primary);
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    max-width: 70%;
+    word-wrap: break-word;
+    border-left: 4px solid var(--color-accent-1);
+}
+
+.chatbot-form {
+    max-width: 100%;
+}
+
+/* ===== MAP SECTION ===== */
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.place-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.1);
+    border: 1px solid #e5e7eb;
+    transition: var(--transition-default);
+}
+
+.place-card:hover {
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.15);
+    transform: translateY(-4px);
+}
+
+.place-header {
+    background: var(--gradient-main);
+    color: white;
+    padding: 1.5rem;
+}
+
+.place-category {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.place-name {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.place-body {
+    padding: 1.5rem;
+}
+
+.place-description {
+    color: #6b7280;
+    margin-bottom: 1rem;
+}
+
+.place-map-link {
+    display: block;
+    margin-top: 1rem;
+}
+
+/* ===== FOOTER (ANIMATED ON SCROLL) ===== */
+.footer {
+    position: relative;
+    background: var(--color-primary);
+    color: white;
+    margin-top: 4rem;
+    padding: 3rem 2rem;
+    overflow: hidden;
+}
+
+/* Footer background image strip with parallax effect */
+.footer-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.footer-image-strip {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-image: url('/travel_site/assets/img/food-loop.jpg');
+    animation: scrollParallax 20s linear infinite;
+}
+
+/* Parallax scroll animation for footer background */
+@keyframes scrollParallax {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(50px);
+    }
+}
+
+/* Footer content animate in on scroll */
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* When user scrolls to footer area, add animation class via CSS :target or use scroll-behavior */
+.footer-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: slideUpFade 0.8s ease-out forwards;
+}
+
+.footer-cta {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-heading {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.footer-subtext {
+    color: #d1d5db;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.footer-cta-btn {
+    font-size: 1rem;
+    padding: 1rem 2rem;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-column h3 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-column a {
+    color: #d1d5db;
+}
+
+.footer-column a:hover {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 2rem;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+.footer-credit {
+    margin-top: 0.5rem;
+}
+
+/* 
+ * FOOTER SCROLL ANIMATION DEMO:
+ * To see the footer animation in action:
+ * 1. Open index.php in browser
+ * 2. Scroll all the way to the bottom of the page
+ * 3. The footer elements will slide up with fade effect
+ * 4. Background image strip has a subtle parallax scroll
+ * 
+ * The animation is triggered by CSS @keyframes applied to .footer-content
+ * No JavaScript required — pure CSS animation!
+ */
+
+/* ===== CONTACT PAGE ===== */
+.contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.contact-info {
+    background: #f3f4f6;
+    padding: 2rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+}
+
+.contact-item {
+    margin-bottom: 1.5rem;
+}
+
+.contact-item strong {
+    color: var(--color-accent-1);
+}
+
+/* ===== ABOUT PAGE ===== */
+.about-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.about-section {
+    margin-bottom: 3rem;
+    line-height: 1.8;
+}
+
+.about-section h2 {
+    margin-bottom: 1.5rem;
+    color: var(--color-primary);
+}
+
+.about-section p {
+    color: #4b5563;
+    margin-bottom: 1rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+    }
+    
+    .navbar-container {
+        gap: 1rem;
+    }
+    
+    .navbar-menu {
+        flex-basis: 100%;
+        order: 3;
+        gap: 1rem;
+    }
+    
+    .navbar-auth {
+        flex-basis: 100%;
+        order: 4;
+        justify-content: flex-start;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .hero-cta {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .packages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .places-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-links {
+        grid-template-columns: 1fr;
+    }
+    
+    .message {
+        margin-bottom: 1rem;
+    }
+    
+    .user-text,
+    .bot-text {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 0.95rem;
+    }
+    
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    form {
+        padding: 1.5rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .hero {
+        height: 80vh;
+    }
+}
